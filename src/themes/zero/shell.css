@@ -1,6 +1,6 @@
 [data-ui-theme='zero'] .z-root {
 	display: flex;
-	height: 100dvh;
+	height: calc(100dvh - var(--site-credit-height) - env(safe-area-inset-bottom));
 	background: var(--z-sidebar);
 	color: var(--z-fg);
 	overflow: hidden;
@@ -1257,6 +1257,7 @@
 [data-ui-theme='zero'] .z-overlay {
 	position: fixed;
 	inset: 0;
+	bottom: calc(var(--site-credit-height) + env(safe-area-inset-bottom));
 	z-index: 50;
 	background: #fafafa;
 	overflow: auto;
@@ -1779,7 +1780,7 @@
 	[data-ui-theme='zero'] .z-root[data-mobile-open='true'] .z-mobile-scrim {
 		display: block;
 		position: fixed;
-		inset: 0;
+		inset: 0 0 calc(var(--site-credit-height) + env(safe-area-inset-bottom)) 0;
 		z-index: 40;
 		background: rgba(0, 0, 0, 0.45);
 		border: none;
@@ -1789,7 +1790,7 @@
 	[data-ui-theme='zero'] .z-root[data-mobile-open='true'] .z-sidebar {
 		display: flex;
 		position: fixed;
-		inset: 0 auto 0 0;
+		inset: 0 auto calc(var(--site-credit-height) + env(safe-area-inset-bottom)) 0;
 		z-index: 45;
 		width: min(16rem, 86vw);
 		align-items: stretch;
@@ -1827,10 +1828,10 @@
 		position: fixed;
 		left: 0;
 		right: 0;
-		bottom: 0;
+		bottom: calc(var(--site-credit-height) + env(safe-area-inset-bottom));
 		z-index: 30;
-		height: calc(3.5rem + env(safe-area-inset-bottom));
-		padding-bottom: env(safe-area-inset-bottom);
+		height: 3.5rem;
+		padding-bottom: 0;
 		background: var(--z-sidebar);
 		border-top: 1px solid var(--z-border);
 	}
@@ -1853,7 +1854,7 @@
 	}
 
 	[data-ui-theme='zero'] .z-root {
-		padding-bottom: calc(3.5rem + env(safe-area-inset-bottom));
+		padding-bottom: 3.5rem;
 	}
 
 	[data-ui-theme='zero'] .z-root.settings {

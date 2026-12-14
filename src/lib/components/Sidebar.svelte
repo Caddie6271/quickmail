@@ -142,7 +142,7 @@
 		position: fixed;
 		top: 0;
 		left: 0;
-		bottom: 0;
+		bottom: calc(var(--site-credit-height) + env(safe-area-inset-bottom));
 		z-index: 40;
 		display: flex;
 		flex-direction: column;

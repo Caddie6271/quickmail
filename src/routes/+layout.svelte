@@ -94,3 +94,7 @@
 {:else}
 	{@render children()}
 {/if}
+
+<footer class="site-credit">
+	<a href="https://jascmartin.com" target="_blank" rel="noopener">Built by Jason Martin Consulting</a>
+</footer>
