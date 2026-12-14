@@ -208,13 +208,13 @@
 		.bottom-nav {
 			position: fixed;
 			right: 0;
-			bottom: 0;
+			bottom: calc(var(--site-credit-height) + env(safe-area-inset-bottom));
 			left: 0;
 			z-index: 40;
 			display: flex;
 			align-items: stretch;
-			height: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
-			padding: 0.25rem 0.25rem env(safe-area-inset-bottom);
+			height: var(--bottom-nav-height);
+			padding: 0.25rem;
 			background: var(--color-surface);
 			box-shadow: inset 0 1px 0 var(--color-line);
 		}
@@ -282,7 +282,9 @@
 		.compose-fab {
 			position: fixed;
 			right: 1rem;
-			bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom) + 0.875rem);
+			bottom: calc(
+				var(--bottom-nav-height) + var(--site-credit-height) + env(safe-area-inset-bottom) + 0.875rem
+			);
 			z-index: 35;
 			display: flex;
 			align-items: center;
